@@ -1,0 +1,39 @@
+# Bugzilla of this project: Bugzilla's own image (built from its Dockerfile at the commit the plugin pins) on the
+# project's own MariaDB (the container tool's db service), served at the project's address; the project's web container
+# keeps the mail catcher, which Bugzilla's mail goes to. Written by the Bugzilla builder of the workspace (the plugin's
+# docker-compose.bugzilla.yaml); build again rather than editing by hand.
+services:
+  web:
+    environment:
+      - HTTP_EXPOSE=8093:80,8025:8025
+      - HTTPS_EXPOSE=8457:80,8026:8025
+  bugzilla:
+    image: "${BUGZILLA_IMAGE}"
+    container_name: ddev-${DDEV_SITENAME}-bugzilla
+    # As the project's user (its UID and GID): Bugzilla's code and what it keeps beside its database (data/, its
+    # localconfig) are the project's own, in the project folder, so the row's Backup archives them and removing the
+    # project removes them.
+    user: "${DDEV_UID}:${DDEV_GID}"
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    restart: "no"
+    # One cgroup of its own: Apache's processes each hold Bugzilla's code.
+    mem_limit: 1g
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /var/www/html
+    command: ["bash", "/var/www/html/workspace-bugzilla/bugzilla-serve.sh"]
+    volumes:
+      # The project folder where the image keeps Bugzilla's code: the site's code is the project's bugzilla/.
+      - ${DDEV_APPROOT}:/var/www/html
+    environment:
+      VIRTUAL_HOST: ${DDEV_HOSTNAME}
+      HTTP_EXPOSE: "80:8080"
+      HTTPS_EXPOSE: "443:8080"
+      BUGZILLA_ROOT: /var/www/html/bugzilla
+      # A home the project's user may write.
+      HOME: /tmp
