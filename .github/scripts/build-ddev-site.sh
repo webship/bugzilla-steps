@@ -54,7 +54,7 @@ else
 fi
 
 ddev config --project-type=generic --project-name="${NAME}" --database=mariadb:11.4 < /dev/null
-cp "${PACK}/site/bugzilla-site.pl" "${PACK}/site/bugzilla-serve.sh" "${PACK}/site/bugzilla-httpd.conf" workspace-bugzilla/
+cp "${PACK}/site/bugzilla-site.pl" "${PACK}/site/bugzilla-serve.sh" "${PACK}/site/bugzilla-httpd.conf" "${PACK}/site/bugzilla-sizelimit.pl" workspace-bugzilla/
 cp "${PACK}/site/docker-compose.bugzilla.yaml" .ddev/
 printf 'BUGZILLA_IMAGE=%s\n' "${IMAGE}" > .ddev/.env
 mkdir -p .ddev/mysql

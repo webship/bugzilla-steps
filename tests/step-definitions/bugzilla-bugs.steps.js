@@ -320,9 +320,13 @@ When(/^(I |we )*attach the file "([^"]*)" with the description "([^"]*)" to the 
   await actOrExplain('attach the file', name, async () => {
     await this.page.locator('#data').setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(`${description}\nAttached by a test scenario.\n`) });
     await this.page.locator('#description').fill(description);
-    await this.page.locator('#create').click();
+    // The answer is a new page: wait for it to load whole before reading it (an upload takes a moment).
+    await Promise.all([
+      this.page.waitForURL(/attachment\.cgi/, { waitUntil: 'load', timeout: budget(this) * 3 }).catch(() => {}),
+      this.page.locator('#create').click(),
+    ]);
   }, 'The page "Create New Attachment for Bug #N" has a File, a Description and its "Submit" button.');
-  const made = await waitForValue(() => this.page.locator('#bugzilla-body').first().innerText({ timeout: 1000 }), (t) => /Attachment #\d+ to bug \d+ created/i.test(t), budget(this));
+  const made = await waitForValue(() => this.page.locator('#bugzilla-body').first().innerText({ timeout: 1000 }), (t) => /Attachment #\d+ to bug \d+ created/i.test(t), budget(this) * 2);
   if (!made.ok) {
     const said = tidy(await this.page.locator('#error_msg').first().innerText({ timeout: 500 }).catch(() => ''));
     throw friendly({ message: `The file "${name}" was not attached: ${said || await pageTitle(this)}.`, hint: 'An account the product lets change its bugs may attach files.' });
