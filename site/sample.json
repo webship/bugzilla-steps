@@ -1,0 +1,108 @@
+{
+    "product": "Webship site",
+    "bugs": [
+        {
+            "summary": "The login page does not keep the email address",
+            "component": "Interface",
+            "reporter": "reporter@example.com",
+            "description": "After a wrong password the email address field is empty again.",
+            "severity": "minor",
+            "priority": "Normal",
+            "status": "IN_PROGRESS",
+            "assignee": "developer@example.com",
+            "cc": [
+                "owner@example.com"
+            ],
+            "keywords": [
+                "login"
+            ],
+            "comments": [
+                {
+                    "author": "developer@example.com",
+                    "text": "Reproduced: the redirect clears the field."
+                }
+            ]
+        },
+        {
+            "summary": "Exported reports have no date",
+            "component": "Back end",
+            "reporter": "reporter@example.com",
+            "description": "The CSV export of the bug list has no column for the date it was filed.",
+            "severity": "enhancement",
+            "priority": "Low",
+            "status": "CONFIRMED",
+            "keywords": [
+                "export"
+            ]
+        },
+        {
+            "summary": "Attachments larger than 2 MB fail",
+            "component": "Back end",
+            "reporter": "reporter@example.com",
+            "description": "An upload of a 3 MB file ends with an error page.",
+            "severity": "major",
+            "priority": "High",
+            "status": "RESOLVED",
+            "resolution": "FIXED",
+            "assignee": "developer@example.com",
+            "attachment": {
+                "name": "upload-error.txt",
+                "description": "The error the upload ends with",
+                "content": "The upload stopped at 2 MB.\n",
+                "type": "text/plain"
+            },
+            "comments": [
+                {
+                    "author": "developer@example.com",
+                    "text": "Fixed with a larger upload limit."
+                },
+                {
+                    "author": "reporter@example.com",
+                    "text": "Confirmed: a 3 MB file goes through now."
+                }
+            ]
+        },
+        {
+            "summary": "The upload error page has no way back",
+            "component": "Interface",
+            "reporter": "owner@example.com",
+            "description": "The error page after a failed upload has no link back to the bug.",
+            "severity": "minor",
+            "priority": "Normal",
+            "status": "VERIFIED",
+            "resolution": "FIXED",
+            "assignee": "developer@example.com",
+            "depends_on": [
+                3
+            ]
+        },
+        {
+            "summary": "The release checklist of the site",
+            "component": "Back end",
+            "reporter": "owner@example.com",
+            "description": "Only the insiders of the product see this bug.",
+            "severity": "normal",
+            "priority": "Normal",
+            "status": "CONFIRMED",
+            "kept": true
+        },
+        {
+            "summary": "The search does not find words with an apostrophe",
+            "component": "Interface",
+            "reporter": "reporter@example.com",
+            "description": "A search for a word with an apostrophe finds nothing, even when a bug has it in its summary.",
+            "severity": "normal",
+            "priority": "---"
+        }
+    ],
+    "keywords": [
+        {
+            "name": "login",
+            "description": "About logging in."
+        },
+        {
+            "name": "export",
+            "description": "About exports."
+        }
+    ]
+}
