@@ -43,7 +43,7 @@ cd "${SITE_DIR}"
 echo "Fetching Bugzilla 5.2 (${COMMIT:0:12})."
 mkdir -p bugzilla
 ( cd bugzilla && { [ -d .git ] || { git init -q && git remote add origin https://github.com/bugzilla/bugzilla.git ; } ; } \
-  && for i in 1 2 3 4 5 ; do git fetch -q --depth 1 origin "${COMMIT}" && break ; [ "${i}" = 5 ] && exit 1 ; sleep 5 ; done \
+  && for i in 1 2 3 4 5 ; do timeout 300 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 fetch -q --depth 1 origin "${COMMIT}" && break ; [ "${i}" = 5 ] && exit 1 ; sleep 5 ; done \
   && git checkout -q FETCH_HEAD && test "$(git rev-parse HEAD)" = "${COMMIT}" )
 
 if docker image inspect "${IMAGE}" > /dev/null 2>&1 ; then
