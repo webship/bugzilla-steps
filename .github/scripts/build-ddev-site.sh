@@ -88,6 +88,8 @@ if [ "${status}" -ne 0 ] || [ ! -f bugzilla/data/params.json ] ; then
   grep -v -F -e "${ADMIN}" workspace-bugzilla/checksetup.log | tail -n 25
   exit 1
 fi
+# The web server starts once the setup is done (bugzilla-serve.sh waits for this mark).
+date -u +%FT%TZ > workspace-bugzilla/setup.done
 
 echo '{"urlbase": "https://bugzillasteps.ddev.site/", "createemailregexp": "", "mail_delivery_method": "SMTP", "smtpserver": "web:1025", "mailfrom": "bugzilla-daemon@example.com", "requirelogin": "0"}' | site params
 for attempt in $(seq 1 100) ; do
