@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/bugzilla-steps",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Cucumber step definitions for Bugzilla, the open-source bug tracker, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusal, filing a bug, one bug (its status and resolution through the workflow, its comments, its assignee, CC, keywords, dependencies and attachments), the bug list, the search and My Bugs, and what a reporter, a viewer or a logged-out reader may not do. Test content is made and closed through the site's own JSON-RPC API.",
   "main": "tests/step-definitions/bugzilla-helpers.js",
   "files": [

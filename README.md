@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/bugzilla-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/bugzilla-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/bugzilla-steps) · [GitHub](https://github.com/webship/bugzilla-steps) · [Issues](https://github.com/webship/bugzilla-steps/issues) · [Releases](https://github.com/webship/bugzilla-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/bugzilla-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Bugzilla, the open-source bug tracker, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a bug goes through:
@@ -129,6 +133,16 @@ npx cucumber-js tests/features/bugs.feature          # one feature
 CUCUMBER_TAGS=@permissions npx cucumber-js           # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/bugzilla-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-bugzilla`](https://webship.co/docs/webship-workspace/1.0.x/plugins/bugzilla) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-bugzilla#install).
+
 ## Steps
 
 ### Test content
@@ -205,6 +219,19 @@ Scenario: A viewer files nothing and changes nothing
 - Name test content "Webship test …": the Workspace's `cmd-tools-bugzilla-cli.sh <site> --tidy` (or the build script's
   `TIDY_ONLY=1`) removes it, since Bugzilla's API removes no bug.
 - The site answers a refusal with a page of its own title and status 200: no scenario needs `@js-off`.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Bugzilla (the build makes them with its own tools).
+
+| User | Role in Bugzilla | What they can do |
+| --- | --- | --- |
+| `owner` | groups editcomponents, editbugs, canconfirm | Manages components, works bugs |
+| `developer` | groups editbugs, canconfirm | Works bugs |
+| `reporter` | (no group) | Files and edits own bugs |
+| `viewer` | (no group) | Reads and comments; edits only bugs they reported or are assigned |
+
+Roles as Bugzilla documents them: https://bugzilla.readthedocs.io/en/latest/administering/users.html
 
 ## Test users
 
